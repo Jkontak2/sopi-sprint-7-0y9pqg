@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SoPi Sprint #7 · Player Hub</title><meta http-equiv="Cache-Control" content="no-cache"><meta name="hub-version" content="2026-12-05a"><meta name="theme-color" content="#123b2a">
+<title>SoPi Sprint #7 · Player Hub</title><meta http-equiv="Cache-Control" content="no-cache"><meta name="hub-version" content="2026-12-05b"><meta name="theme-color" content="#123b2a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#123b2a;--g2:#1d5a40;--gold:#c9a24a;--cream:#f7f3e8;--ink:#1c2620;--mut:#5f6b63}
@@ -96,9 +96,9 @@ details.card[open] summary .pm:before{content:'–'}
 <p class="mut">Plus pro shop premiums: <b>No. 2 +$250</b> (Thu No. 2 group only) and <b>No. 10 +$125</b> (everyone, Sat). Caddie fees and tips, bar tabs and the $250 bet pot are extra.</p></div></section>
 
 <section id="courses" data-t="Course Preview"><h2>Course Preview</h2>
-<p class="mut" id="cnote"></p><div id="cbody"></div><p class="mut" id="cmore" style="text-align:center"></p></section>
+<p class="mut" id="cnote"></p><div id="cbody"></div></section>
 
-<section id="pack" data-t="Checklist"><h2>Packing & Checklist</h2><div class="card chk" id="chk"></div><p class="mut">Your checks are saved on this phone.</p><p class="mut" style="text-align:center">Hub version 2026-12-05a</p></section>
+<section id="pack" data-t="Checklist"><h2>Packing & Checklist</h2><div class="card chk" id="chk"></div><p class="mut">Your checks are saved on this phone.</p><p class="mut" style="text-align:center">Hub version 2026-12-05b</p></section>
 
 </main><div id="pcard" hidden role="dialog" aria-modal="true" aria-label="Player stats"><div class="sh"><button id="pcx" type="button" aria-label="Close player card">×</button><div id="pcbody"></div></div></div>
 <script>
@@ -183,7 +183,11 @@ const KB=[
 [["team","us","eu","europe","america","ryder"],"Team EU: Zach, Helin, Bokeno, Danny, Kili, Bender, Will, Greg. Team US: Joe, Mikie, Papa K, Slav, Anderson, Underwood, Jim, Cam."],
 [["format","rules","how does","scoring","points game","quota"],"Ryder Cup US vs EU: Thu Cradle (skins), Fri AM No. 4 Best Ball, Fri PM No. 3 Modified Alt Shot (40% handicap difference), Sat No. 10 Singles. Sun No. 1 is Chicago Points (bogey 1, par 2, birdie 4, eagle 8 vs your quota)."],
 [["caddie","caddy","tip"],"Caddies are booked for <b>No. 10 Saturday</b> (and the No. 2 group Thursday). Bring cash to tip. Use a single-strap bag under 24 lb."],
-[["pine needles","course preview","needles"],"<b>Pine Needles</b> (Donald Ross, Southern Pines) is singles on <b>Sat Oct 9, 2027</b>. Play the <b>Ross tees: 6,450 yards, par 71, 71.9/138</b>. The hole-by-hole is on the <b>Course Preview</b> tab."],
+[["course preview","2027 courses"],"The 2027 courses are on the <b>Course Preview</b> tab. Thu <b>Tobacco Road</b> (published card, 6,532). Fri AM <b>Southern Pines</b> Blue, 6,308. Fri PM and Sun <b>Mid Pines</b> Ross, 6,430. Sat <b>Pine Needles</b> Ross, 6,450."],
+[["tobacco road","strantz"],"<b>Tobacco Road</b> (Mike Strantz, Sanford) is skins on <b>Thu Oct 7, 2027</b>. The club's published card is <b>6,532 yards, par 71</b>. Hole-by-hole is on <b>Course Preview</b>."],
+[["southern pines","southern pines golf"],"<b>Southern Pines</b> (Donald Ross) is four-ball <b>Fri Oct 8, 2027, AM</b>. Play the <b>Blue tees: 6,308 yards, par 71, 72.0/135</b>. Hole-by-hole is on <b>Course Preview</b>."],
+[["mid pines"],"<b>Mid Pines</b> (Donald Ross) is mod. alt shot <b>Fri Oct 8 PM</b> and Chicago points <b>Sun Oct 10</b>. Play the <b>Ross tees: 6,430 yards, par 72, 72.3/138</b>."],
+[["pine needles","needles"],"<b>Pine Needles</b> (Donald Ross) is singles on <b>Sat Oct 9, 2027</b>. Play the <b>Ross tees: 6,450 yards, par 71, 71.9/138</b>. Hole-by-hole is on <b>Course Preview</b>."],
 [["tees","white","blue","yardage"],"White tees on No. 4, No. 3 and No. 10. Blue tees on No. 1 Sunday."],
 [["will","fidler"],"Will Fidler (Team EU, rooms with Mikie) played from Friday morning: No. 4 four-ball with Danny (halved vs Papa K + Slav) and No. 3 alt-shot with Greg (EU won 6&5). His No. 10 singles match vs Papa K has <b>no posted result</b> and is not in the W-L. He's not in a Thursday Cradle group."],
 [["confirmation","reservation number","r16f0e","phone","contact","call"],"Group confirmation: <b>R16F0E</b>. Resort reservations: 855-235-8507. For anything else, text Joe."],
@@ -320,82 +324,205 @@ say("Hey! Ask me anything about the trip. <b>Team EU won the 2026 Ryder Cup, 9.5
 if(location.search.includes("demo")){["What time do I tee off Saturday?","who is bender rooming with","how much cash"].forEach(c=>{say(c,"me");say(answer(c),"bot")})}
 $('#af').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;say(v.replace(/</g,'&lt;'),'me');say(answer(v),'bot');$('#q').value=''};
 
-// Course previews. Add Mid Pines, Southern Pines Golf Club or Tobacco Road by
-// pushing another object with the same fields. Only entries here are shown.
-// holes[].tips: one or two lines, each under ~15 words. yds are the named tees.
+// 2027 course previews, in trip order. Add a course by pushing another object
+// with the same fields. rounds[] is the day and format. Tips are specific to
+// that hole, one or two lines, each under ~15 words. Omit a figure you cannot verify.
 const COURSES=[{
+ id:"tobacco-road",
+ name:"Tobacco Road Golf Club",
+ where:"Sanford, NC",
+ rounds:[{when:"Thu Oct 7, 2027",round:"Skins"}],
+ architect:"Mike Strantz",
+ year:"Opened 1998",
+ par:71,outPar:35,inPar:36,
+ tees:"Club card",
+ yards:6532,outYds:3109,inYds:3423,
+ why:"The club publishes one card, 6,532 yards. That is inside the 6,300–6,600 range for this group. Rating and slope are not printed on it.",
+ source:"Yardages and pars are the club's published card. It does not print a handicap, rating or slope.",
+ character:[
+  "Mike Strantz, opened in 1998, carved out of a sand quarry.",
+  "Blind shots, split fairways and huge waste areas. There is usually more room than you can see.",
+  "Five par 3s and four par 5s. Par is 71.",
+  "The greens are wild. The wrong tier, or short of a hidden green, is the big number."
+ ],
+ keys:[
+  "Commit to a line. The fairway past a blind dune is wider than it looks.",
+  "On a cape hole, take the side that shortens the next shot and leave the hero line.",
+  "Don't come up short of a blind green. The waste in front is where numbers start."
+ ],
+ holes:[
+  {n:1,par:5,yds:558,tips:["More fairway past the dune than you can see."]},
+  {n:2,par:4,yds:377,tips:["Place it. This is one of the longest forced carries."]},
+  {n:3,par:3,yds:152,tips:["Front, middle and back pins play as three different shots."]},
+  {n:4,par:5,yds:525,tips:["Favor the left to shorten the second shot.","Short of the tree is the safe approach."]},
+  {n:5,par:4,yds:333,tips:["Don't run it up. Swales short of the green are tight."]},
+  {n:6,par:3,yds:148,tips:["Don't go long. A pot bunker sits behind the green."]},
+  {n:7,par:4,yds:411,tips:["A waste bunker crosses this fairway."]},
+  {n:8,par:3,yds:178,tips:["Don't come up short. The false front is half the green."]},
+  {n:9,par:4,yds:427,tips:["Blind approach. Don't miss the plateau green to the right."]},
+  {n:10,par:4,yds:441,tips:["Favor the left side. The right side is trouble.","Miss the green short and left."]},
+  {n:11,par:5,yds:531,tips:["The cape bends right through severe waste.","Don't come up short of the green."]},
+  {n:12,par:4,yds:419,tips:["Dogleg left, and the green slopes hard."]},
+  {n:13,par:5,yds:573,tips:["Lay up unless the drive clears the trees.","The approach is blind. Don't come up short."]},
+  {n:14,par:3,yds:194,tips:["The only water hole, and it drops hard."]},
+  {n:15,par:4,yds:365,tips:["The fairway splits. Right, short of the waste, is safer."]},
+  {n:16,par:4,yds:326,tips:["A target tee shot, then a wedge to a three-tier green."]},
+  {n:17,par:3,yds:142,tips:["It plays downhill. The left pin is the easier look."]},
+  {n:18,par:4,yds:432,tips:["Blind drive. Aim right and let the slope feed left."]}
+ ]},{
+ id:"southern-pines",
+ name:"Southern Pines Golf Club",
+ where:"Southern Pines, NC",
+ rounds:[{when:"Fri Oct 8, 2027, AM",round:"Four-ball"}],
+ architect:"Donald Ross",
+ year:"Opened 1906",
+ par:71,outPar:35,inPar:36,
+ tees:"Blue",
+ yards:6308,outYds:3143,inYds:3165,
+ rating:"72.0",slope:135,
+ why:"Blue tees are 6,308 yards. Medal is 6,695 and White is 5,935. Holes 4, 6 and 12 are printed par 4/5. Shown here as par 4, for a par of 71.",
+ source:"Yardages, pars and handicaps are the Blue tees on the club scorecard.",
+ character:[
+  "Donald Ross. Nine holes opened in 1906, the second nine in 1912. Kyle Franz restored it in 2021.",
+  "Hilly ground, ponds and sandy waste. The restoration widened the fairways and enlarged the greens.",
+  "The Lost Hole, a par 3 with a sand green, sits between 4 and 5. It is not one of the 18.",
+  "Water is the defense on 6, 8, 9 and 14. The uphill approaches play longer than the card."
+ ],
+ keys:[
+  "The number 1 hole is the 6th: carry the water, then a long second.",
+  "When a lake or pond is on one side, bail out the other way.",
+  "On the short par 4s the trouble is the sand, not the yardage."
+ ],
+ holes:[
+  {n:1,par:4,yds:356,hcp:11,tips:["Sand is on the right until you reach the green."]},
+  {n:2,par:5,yds:518,hcp:7,tips:["The last hundred yards play longer than they measure."]},
+  {n:3,par:3,yds:194,hcp:13,tips:["All carry, to a narrow green between bunkers."]},
+  {n:4,par:4,yds:384,hcp:3,tips:["Stay below the hole on the raised green."]},
+  {n:5,par:5,yds:535,hcp:5,tips:["Play the last shot from the left as the hole turns."]},
+  {n:6,par:4,yds:418,hcp:1,tips:["Carry the water, then a long uphill second."]},
+  {n:7,par:3,yds:194,hcp:17,tips:["Uphill across a sandy valley, with sand both sides."]},
+  {n:8,par:4,yds:366,hcp:9,tips:["Favor the left. A lake runs down the right."]},
+  {n:9,par:3,yds:178,hcp:15,tips:["Don't miss right. Water is there the whole way."]},
+  {n:10,par:4,yds:328,hcp:10,tips:["Waste runs down the left.","Get past the front of the green."]},
+  {n:11,par:4,yds:321,hcp:14,tips:["Favor the left. It bends right around the lake."]},
+  {n:12,par:4,yds:415,hcp:2,tips:["Sand crosses the fairway short of the green."]},
+  {n:13,par:4,yds:397,hcp:8,tips:["Favor the right side, beside the long bunker."]},
+  {n:14,par:3,yds:178,hcp:18,tips:["Carry the pond to a deep green."]},
+  {n:15,par:5,yds:470,hcp:6,tips:["The second shot has to cover the cross bunkers."]},
+  {n:16,par:4,yds:314,hcp:16,tips:["Sand runs down the left as the fairway narrows."]},
+  {n:17,par:4,yds:404,hcp:4,tips:["Drive through the gap. Keep the second off the left."]},
+  {n:18,par:4,yds:338,hcp:12,tips:["It turns left on the climb home."]}
+ ]},{
+ id:"mid-pines",
+ name:"Mid Pines Inn & Golf Club",
+ where:"Southern Pines, NC",
+ rounds:[{when:"Fri Oct 8, 2027, PM",round:"Mod. alt shot"},{when:"Sun Oct 10, 2027",round:"Chicago points"}],
+ architect:"Donald Ross",
+ year:"Opened 1921",
+ par:72,outPar:36,inPar:36,
+ tees:"Ross",
+ yards:6430,outYds:3085,inYds:3345,
+ rating:"72.3",slope:138,
+ why:"Ross tees are 6,430 yards. Medal is 6,710 and White is 6,100.",
+ source:"Yardages, pars, handicaps, rating and slope are the Ross tees on the club scorecard.",
+ character:[
+  "Donald Ross, opened in 1921. Kyle Franz restored it in 2013.",
+  "Wide fairways edged with native sand, and greens that shed a miss.",
+  "Four par 5s and four par 3s. No Ross-tee par 4 is longer than 425 yards.",
+  "The test is the approach and the side you miss, not the length off the tee."
+ ],
+ keys:[
+  "The front-nine par 5s, 5 and 6, are back to back. The 6th is the number 1 handicap.",
+  "Sand sits on one side more often than both: left on 3 and 5, right on 6.",
+  "Stay below the hole on the home green."
+ ],
+ holes:[
+  {n:1,par:4,yds:375,hcp:5,tips:["The second shot climbs to a hilltop green."]},
+  {n:2,par:3,yds:185,hcp:15,tips:["The green is crowned and sheds on every side."]},
+  {n:3,par:4,yds:405,hcp:7,tips:["Carry the pond. Sand is left of the green."]},
+  {n:4,par:4,yds:295,hcp:13,tips:["The green angles right and narrows at the back."]},
+  {n:5,par:5,yds:465,hcp:9,tips:["Pond on the left. The second shot is the hole."]},
+  {n:6,par:5,yds:475,hcp:1,tips:["Sand runs down the right on the long climb."]},
+  {n:7,par:4,yds:385,hcp:3,tips:["The left side of the fairway sees the green."]},
+  {n:8,par:3,yds:175,hcp:17,tips:["It plays downhill to a green ringed with sand."]},
+  {n:9,par:4,yds:325,hcp:11,tips:["It bends right through the trees."]},
+  {n:10,par:5,yds:495,hcp:2,tips:["Best to finish from the left side."]},
+  {n:11,par:3,yds:155,hcp:18,tips:["Long, narrow green with sand on both sides."]},
+  {n:12,par:4,yds:395,hcp:8,tips:["Dogleg left into a long, narrow green."]},
+  {n:13,par:3,yds:215,hcp:10,tips:["The front is open, so you can run it up."]},
+  {n:14,par:4,yds:355,hcp:16,tips:["The approach climbs between two bunkers."]},
+  {n:15,par:5,yds:535,hcp:12,tips:["Downhill nearly all the way."]},
+  {n:16,par:4,yds:425,hcp:6,tips:["Drive into the valley, then up to a domed green."]},
+  {n:17,par:4,yds:365,hcp:14,tips:["Favor the right side. It opens up the green."]},
+  {n:18,par:4,yds:405,hcp:4,tips:["Stay below the hole on the way home."]}
+ ]},{
  id:"pine-needles",
  name:"Pine Needles Golf Club",
  where:"Southern Pines, NC",
- when:"Sat Oct 9, 2027",
- round:"Singles",
+ rounds:[{when:"Sat Oct 9, 2027",round:"Singles"}],
  architect:"Donald Ross",
  year:"Opened 1928",
- par:71,
- outPar:35,
- inPar:36,
+ par:71,outPar:35,inPar:36,
  tees:"Ross",
- yards:6450,
- outYds:3165,
- inYds:3285,
- rating:"71.9",
- slope:138,
- why:"The Ross tees sit between the Medal (7,025 yards) and the White (6,050). That is the right length for a low-to-mid handicap singles match.",
+ yards:6450,outYds:3165,inYds:3285,
+ rating:"71.9",slope:138,
+ why:"Ross tees are 6,450 yards. Medal is 7,025 and White is 6,050.",
+ source:"Yardages, pars, handicaps, rating and slope are the Ross tees on the club scorecard.",
  character:[
   "Donald Ross design, opened in 1928. Kyle Franz restored the greens and bunkers in 2017.",
   "Crowned greens with steep fall-offs. A miss of a few yards can leave you well off the green.",
-  "Sandy waste, wiregrass and pine straw line the holes. The fairway is the easy place to be.",
-  "A second-shot course, with only three par 5s. The long par 4s decide the match.",
-  "What wins here: find the fairway, then play to the middle of the green."
+  "Sandy waste, wiregrass and pine straw line the holes.",
+  "A second-shot course, with only three par 5s. The long par 4s are 6, 7, 14 and 17."
  ],
  keys:[
   "Keep the drive in the fairway. Waste and wiregrass turn one miss into two shots.",
-  "Aim for the center of the green. The fall-offs, not the pins, are the defense.",
-  "On the long par 4s, a par wins the hole. Don't chase a flag you don't need."
+  "The fall-offs, not the pins, are the defense of the greens.",
+  "On 6, 7, 14 and 17, a par wins the hole."
  ],
  holes:[
-  {n:1,par:5,yds:485,hcp:11,tips:["Favor the left side of the fairway.","On the second shot, lay up short of the waste."]},
-  {n:2,par:4,yds:450,hcp:5,tips:["Start the drive just left of the right bunkers.","Hit the middle of the green."]},
-  {n:3,par:3,yds:135,hcp:17,tips:["Don't come up short of the green.","Long is the safer miss."]},
-  {n:4,par:4,yds:375,hcp:9,tips:["Take an extra club into this green.","Short finds the front bunkers."]},
-  {n:5,par:3,yds:185,hcp:7,tips:["Aim at the left side of the green.","A deep bunker sits short and right."]},
-  {n:6,par:4,yds:410,hcp:1,tips:["Favor the left side of the fairway.","Trees and waste guard the right."]},
-  {n:7,par:4,yds:405,hcp:3,tips:["A draw fits this hole off the tee.","Don't miss left or long of the green."]},
-  {n:8,par:4,yds:350,hcp:15,tips:["Find the fairway for a short approach.","The green sits in a bowl."]},
+  {n:1,par:5,yds:485,hcp:11,tips:["Favor the left side of the fairway.","Lay the second up short of the waste."]},
+  {n:2,par:4,yds:450,hcp:5,tips:["Start just left of the right fairway bunkers.","The right side of the green drops off."]},
+  {n:3,par:3,yds:135,hcp:17,tips:["Don't come up short. A false front feeds the pond."]},
+  {n:4,par:4,yds:375,hcp:9,tips:["Don't come up short. Bunkers guard the front."]},
+  {n:5,par:3,yds:185,hcp:7,tips:["Miss left. A deep bunker sits short and right."]},
+  {n:6,par:4,yds:410,hcp:1,tips:["Favor the left side. Trees and waste are on the right."]},
+  {n:7,par:4,yds:405,hcp:3,tips:["A draw fits the bend off the tee.","Don't miss left or long of the green."]},
+  {n:8,par:4,yds:350,hcp:15,tips:["The tee angle makes this play as a dogleg right."]},
   {n:9,par:4,yds:370,hcp:13,tips:["Favor the left side of the fairway.","Don't go long of the green."]},
-  {n:10,par:5,yds:480,hcp:4,tips:["Carry the water, but don't cut the corner.","Lay up to a full wedge."]},
-  {n:11,par:4,yds:375,hcp:12,tips:["It plays uphill, so take more club.","The green plays smaller than it looks."]},
-  {n:12,par:4,yds:350,hcp:14,tips:["Favor the right side of the fairway.","Left drives kick into the waste."]},
-  {n:13,par:3,yds:185,hcp:16,tips:["Miss left of this narrow green.","Short-right is a hard up-and-down."]},
+  {n:10,par:5,yds:480,hcp:4,tips:["Carry the water, but don't cut the corner.","Lay up to a full wedge before the waste."]},
+  {n:11,par:4,yds:375,hcp:12,tips:["The green plays smaller than it looks."]},
+  {n:12,par:4,yds:350,hcp:14,tips:["Favor the right side. The left kicks into the waste."]},
+  {n:13,par:3,yds:185,hcp:16,tips:["Miss left. Short-right is a hard up-and-down."]},
   {n:14,par:4,yds:400,hcp:2,tips:["The safe drive is down the left.","Don't miss the green short and right."]},
-  {n:15,par:5,yds:485,hcp:6,tips:["Favor the right side off the tee.","You can run the ball onto the green."]},
-  {n:16,par:3,yds:170,hcp:18,tips:["The carry is shorter than it looks.","Short and left is the safe miss."]},
-  {n:17,par:4,yds:440,hcp:8,tips:["Don't cut the corner over the waste.","Stay right and take the long approach."]},
-  {n:18,par:4,yds:400,hcp:10,tips:["Don't hook it into the left waste.","From the fairway, aim at the middle."]}
+  {n:15,par:5,yds:485,hcp:6,tips:["Favor the right side off the tee.","You can run the approach onto the green."]},
+  {n:16,par:3,yds:170,hcp:18,tips:["The carry is shorter than the waste looks.","Short and left is the safe miss."]},
+  {n:17,par:4,yds:440,hcp:8,tips:["Don't cut the corner. Stay right of the waste."]},
+  {n:18,par:4,yds:400,hcp:10,tips:["Don't hook it into the left waste."]}
  ]}];
 let CV=null;
 const yds=n=>n.toLocaleString('en-US');
-function holeCard(h){return `<details class="card hole"><summary><span class="hn">${h.n}</span><span class="hl">Par ${h.par} · ${h.yds} yds <span class="mut">· Hcp ${h.hcp}</span></span><span class="pm" aria-hidden="true"></span></summary><ul>${h.tips.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></details>`}
+function roundsHTML(c){return c.rounds.map(r=>`<div class="day">${esc(r.when)} · ${esc(r.round)}</div>`).join('')}
+function holeCard(h){const hcp=h.hcp!=null?` <span class="mut">· Hcp ${h.hcp}</span>`:'';return `<details class="card hole"><summary><span class="hn">${h.n}</span><span class="hl">Par ${h.par} · ${h.yds} yds${hcp}</span><span class="pm" aria-hidden="true"></span></summary><ul>${h.tips.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></details>`}
 function renderCourses(){
  const c=COURSES.find(x=>x.id==CV);
  if(!c){
   $('#cnote').hidden=false;$('#cnote').textContent='Tap a course for the overview and a short hole-by-hole.';
-  $('#cmore').hidden=false;$('#cmore').textContent='More courses coming.';
-  $('#cbody').innerHTML=COURSES.map(x=>`<button type="button" class="card" data-c="${esc(x.id)}"><div class="day">${esc(x.when)} · ${esc(x.round)}</div><h3>${esc(x.name)}</h3><p style="margin:0">${esc(x.where)} · ${esc(x.architect)}</p><p class="mut" style="margin:6px 0 0">Par ${x.par} · ${esc(x.tees)} tees · ${yds(x.yards)} yds · ${esc(x.rating)}/${x.slope}</p><p style="margin:8px 0 0;color:var(--g2);font-weight:700;font-size:13px">→ Preview</p></button>`).join('');
+  $('#cbody').innerHTML=COURSES.map(x=>{const rate=x.rating?` · ${esc(x.rating)}/${x.slope}`:'';return `<button type="button" class="card" data-c="${esc(x.id)}">${roundsHTML(x)}<h3>${esc(x.name)}</h3><p style="margin:0">${esc(x.where)} · ${esc(x.architect)}</p><p class="mut" style="margin:6px 0 0">Par ${x.par} · ${esc(x.tees)} · ${yds(x.yards)} yds${rate}</p><p style="margin:8px 0 0;color:var(--g2);font-weight:700;font-size:13px">→ Preview</p></button>`}).join('');
   return;
  }
- $('#cnote').textContent='';$('#cnote').hidden=true;$('#cmore').hidden=true;
+ $('#cnote').textContent='';$('#cnote').hidden=true;
  const nine=(a,b,label)=>`<h3 style="margin:14px 0 6px">${label}</h3>`+c.holes.slice(a,b).map(holeCard).join('');
+ const rateRow=c.rating?`<tr><td>Rating / slope</td><td><b>${esc(c.rating)} / ${c.slope}</b></td></tr>`:'';
  $('#cbody').innerHTML=`<button type="button" class="back cback">← Courses</button>
- <div class="card"><div class="day">${esc(c.when)} · ${esc(c.round)}</div><h3>${esc(c.name)}</h3><p style="margin:0">${esc(c.where)}</p>
- <table style="margin-top:8px"><tr><td>Architect</td><td>${esc(c.architect)}, ${esc(c.year).toLowerCase()}</td></tr><tr><td>Par</td><td>${c.par} <span class="mut">(${c.outPar} out / ${c.inPar} in)</span></td></tr><tr><td>Tees</td><td><b>${esc(c.tees)}</b></td></tr><tr><td>Yardage</td><td><b>${yds(c.yards)}</b> <span class="mut">(${yds(c.outYds)} / ${yds(c.inYds)})</span></td></tr><tr><td>Rating / slope</td><td><b>${esc(c.rating)} / ${c.slope}</b></td></tr></table>
+ <div class="card">${roundsHTML(c)}<h3>${esc(c.name)}</h3><p style="margin:0">${esc(c.where)}</p>
+ <table style="margin-top:8px"><tr><td>Architect</td><td>${esc(c.architect)}, ${esc(c.year).toLowerCase()}</td></tr><tr><td>Par</td><td>${c.par} <span class="mut">(${c.outPar} out / ${c.inPar} in)</span></td></tr><tr><td>Tees</td><td><b>${esc(c.tees)}</b></td></tr><tr><td>Yardage</td><td><b>${yds(c.yards)}</b> <span class="mut">(${yds(c.outYds)} / ${yds(c.inYds)})</span></td></tr>${rateRow}</table>
  <p class="mut" style="margin:8px 0 0">${esc(c.why)}</p></div>
  <div class="card"><h3>The course</h3><ul>${c.character.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>
  <div class="card"><h3>How to score</h3><ul>${c.keys.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>
- <h3 style="margin:14px 0 6px">Hole by hole <span class="mut">${esc(c.tees)} tees</span></h3>
+ <h3 style="margin:14px 0 6px">Hole by hole <span class="mut">${esc(c.tees)}</span></h3>
  <p class="mut" style="margin:0 0 8px">Tap a hole. One or two tips, then move on.</p>
  ${nine(0,9,'Front nine <span class="mut">par '+c.outPar+'</span>')}${nine(9,18,'Back nine <span class="mut">par '+c.inPar+'</span>')}
- <p class="mut">Yardages are the ${esc(c.tees)} tees, from the club scorecard.</p>
+ <p class="mut">${esc(c.source)}</p>
  <button type="button" class="back cback">← Courses</button>`;
  scrollTo(0,0);
 }
